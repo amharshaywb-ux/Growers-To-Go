@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS — Single Source of Truth
+   Plantopia "Botanical Luxury" Design System
+   ═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ── Typography ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.8125rem;  /* 13px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-md:   1rem;       /* 16px */
+  --text-lg:   1.125rem;   /* 18px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+  --text-5xl:  3rem;       /* 48px */
+  --text-6xl:  3.75rem;    /* 60px */
+
+  --leading-tight:  1.2;
+  --leading-snug:   1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed:1.75;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.02em;
+  --tracking-wider:  0.06em;
+  --tracking-widest: 0.1em;
+
+  /* ── Colors — Light Theme (default) ── */
+  --color-bg:            #F7F5EF;
+  --color-bg-secondary:  #EEE9DC;
+  --color-bg-card:       #FFFFFF;
+  --color-bg-dark:       #1C2419;
+  --color-surface:       #F2EFE8;
+
+  --color-primary:       #3D6B4F;
+  --color-primary-light: #5A8C6A;
+  --color-primary-dark:  #2A4A36;
+  --color-primary-rgb:   61, 107, 79;
+  --color-primary-tint:  rgba(61,107,79,0.08);
+
+  --color-accent:        #C4883E;
+  --color-accent-light:  #D9A35E;
+  --color-accent-dark:   #A06E2E;
+  --color-accent-rgb:    196, 136, 62;
+  --color-accent-tint:   rgba(196,136,62,0.10);
+
+  --color-text:          #1C2419;
+  --color-text-muted:    #6B7268;
+  --color-text-light:    #9BA898;
+  --color-text-inverse:  #FFFFFF;
+
+  --color-border:        rgba(61,107,79,0.12);
+  --color-border-strong: rgba(61,107,79,0.25);
+
+  --color-success:       #4CAF50;
+  --color-success-tint:  rgba(76,175,80,0.10);
+  --color-warning:       #FF9800;
+  --color-warning-tint:  rgba(255,152,0,0.10);
+  --color-error:         #E53935;
+  --color-error-tint:    rgba(229,57,53,0.10);
+  --color-info:          #2196F3;
+  --color-info-tint:     rgba(33,150,243,0.10);
+
+  /* ── Spacing Scale ── */
+  --space-2xs:  4px;
+  --space-xs:   8px;
+  --space-sm:   12px;
+  --space-md:   16px;
+  --space-lg:   20px;
+  --space-xl:   24px;
+  --space-2xl:  32px;
+  --space-3xl:  40px;
+  --space-4xl:  56px;
+  --space-5xl:  80px;
+  --space-6xl:  120px;
+
+  /* ── Elevation / Shadows ── */
+  --shadow-xs:    0 1px 3px rgba(28,36,25,0.06);
+  --shadow-sm:    0 2px 8px rgba(28,36,25,0.08);
+  --shadow-card:  0 4px 16px rgba(28,36,25,0.08), 0 1px 4px rgba(28,36,25,0.04);
+  --shadow-md:    0 8px 24px rgba(28,36,25,0.12);
+  --shadow-lg:    0 16px 48px rgba(28,36,25,0.16);
+  --shadow-xl:    0 24px 64px rgba(28,36,25,0.20);
+  --shadow-inset: inset 0 2px 8px rgba(28,36,25,0.06);
+  --shadow-glow:  0 0 32px rgba(61,107,79,0.25);
+
+  /* ── Radius Scale ── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  20px;
+  --radius-3xl:  28px;
+  --radius-full: 9999px;
+
+  /* ── Motion ── */
+  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base:   250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-spring: 600ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* ── Layout ── */
+  --container-max: 1280px;
+  --container-padding: var(--space-xl);
+  --header-height: 72px;
+  --header-height-scrolled: 60px;
+  --sidebar-width: 280px;
+
+  /* ── Z-index Scale ── */
+  --z-base:    1;
+  --z-dropdown: 100;
+  --z-sticky:  200;
+  --z-overlay: 300;
+  --z-modal:   400;
+  --z-toast:   500;
+  --z-max:     999;
+}
+
+/* ── Dark Mode Variables ── */
+body.dark-mode {
+  --color-bg:            #141A12;
+  --color-bg-secondary:  #1C2419;
+  --color-bg-card:       #212B1E;
+  --color-bg-dark:       #0A0E09;
+  --color-surface:       #1A221A;
+
+  --color-text:          #E8EDE6;
+  --color-text-muted:    #8A9487;
+  --color-text-light:    #5E6B5A;
+
+  --color-border:        rgba(140,180,140,0.15);
+  --color-border-strong: rgba(140,180,140,0.30);
+
+  --color-primary:       #5A8C6A;
+  --color-primary-light: #6FA37E;
+  --color-primary-dark:  #3D6B4F;
+  --color-primary-tint:  rgba(90,140,106,0.12);
+
+  --color-accent:        #D9A35E;
+  --color-accent-light:  #E4B87A;
+  --color-accent-tint:   rgba(217,163,94,0.12);
+
+  --shadow-xs:    0 1px 3px rgba(0,0,0,0.2);
+  --shadow-sm:    0 2px 8px rgba(0,0,0,0.25);
+  --shadow-card:  0 4px 16px rgba(0,0,0,0.3), 0 1px 4px rgba(0,0,0,0.2);
+  --shadow-md:    0 8px 24px rgba(0,0,0,0.35);
+  --shadow-lg:    0 16px 48px rgba(0,0,0,0.4);
+  --shadow-xl:    0 24px 64px rgba(0,0,0,0.5);
+  --shadow-glow:  0 0 32px rgba(90,140,106,0.3);
+}

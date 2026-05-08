@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" id="metaDesc" content="Growers to go — Premium hand-curated plants delivered with a 30-day health guarantee. Shop indoor plants, succulents, gift sets and more.">
+  <meta name="theme-color" content="#3D6B4F">
+  <title id="pageTitle">Growers to go__cultivate your life every day</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" id="ogTitle" content="Growers to go — Premium Plant Studio">
+  <meta property="og:description" id="ogDesc" content="Bring nature into your home with hand-curated premium plants.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1545241047-6083a3684587?w=1200&h=630&fit=crop">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="tab.png">
+
+  <!-- CSS Bundle -->
+  <link rel="stylesheet" href="css/bundle.css">
+
+  <!-- Preload hero image (mobile + desktop sizes) -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1545241047-6083a3684587?w=700&h=900&fit=crop" media="(min-width: 769px)">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1545241047-6083a3684587?w=400&h=500&fit=crop" media="(max-width: 768px)">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     SITE HEADER
+     ═══════════════════════════════════════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header__inner">
+    <!-- Hamburger toggle (tablet/mobile only) -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- Logo -->
+    <a class="header__logo" onclick="Router.navigate('home')" aria-label="Growers to go Home">
+      <img src="لوغو.png" alt="Growers to go" class="header__logo-img">
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="header__nav" id="headerNav" role="navigation" aria-label="Main navigation">
+      <button class="header__nav-link" data-route="home" onclick="Router.navigate('home')" data-i18n="nav_home">Home</button>
+      <button class="header__nav-link" data-route="shop" onclick="Router.navigate('shop')" data-i18n="nav_shop">Shop</button>
+      <button class="header__nav-link" data-route="blog" onclick="Router.navigate('blog')" data-i18n="nav_blog">Blog</button>
+      <button class="header__nav-link" data-route="plant-care" onclick="Router.navigate('plant-care')" data-i18n="nav_plant_care">Plant Care</button>
+      <button class="header__nav-link" data-route="plant-doctor" onclick="Router.navigate('plant-doctor')" data-i18n="nav_plant_doctor">Plant Doctor</button>
+      <button class="header__nav-link" data-route="gift-builder" onclick="Router.navigate('gift-builder')" data-i18n="nav_gift_plants">Gift Plants</button>
+      <button class="header__nav-link" data-route="corporate" onclick="Router.navigate('corporate')" data-i18n="nav_corporate">Corporate</button>
+      <button class="header__nav-link" data-route="about" onclick="Router.navigate('about')" data-i18n="nav_about">About</button>
+      <button class="header__nav-link" data-route="contact" onclick="Router.navigate('contact')" data-i18n="nav_contact">Contact</button>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header__actions">
+      <!-- Language switcher -->
+      <button class="header__lang-btn active" data-lang="en" id="langEN" aria-pressed="true">EN</button>
+      <button class="header__lang-btn" data-lang="es" id="langES" aria-pressed="false">ES</button>
+
+      <!-- Dark mode -->
+      <button class="header__action-btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none">
+          <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+
+      <!-- Search -->
+      <button class="header__action-btn" id="searchBtn" aria-label="Search" data-i18n-aria="aria_search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+
+      <!-- Account -->
+      <button class="header__action-btn" id="accountBtn" onclick="handleAccountClick()" aria-label="Account" data-i18n-aria="aria_account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span id="accountIndicator" style="display:none;position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--color-primary)"></span>
+      </button>
+
+      <!-- Cart -->
+      <button class="header__action-btn" onclick="Router.navigate('cart')" aria-label="Cart" data-i18n-aria="aria_cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="header__cart-count" id="cartCount" style="display:none">0</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Search bar (CSS-animated, no CLS) -->
+  <div id="searchBar" class="header-search-bar">
+    <div class="container">
+      <input id="searchInput" type="search" placeholder="Search plants..." data-i18n-placeholder="search_placeholder"
+        style="width:100%;padding:.75rem 1rem;border:1.5px solid var(--color-border);border-radius:var(--radius-lg);font-size:1rem;background:var(--color-surface);color:var(--color-text)"
+        oninput="handleSearch(this.value)" autocomplete="off">
+      <div id="searchResults" style="margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.5rem"></div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile navigation overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true"></div>
+
+<!-- Mobile nav panel -->
+<nav class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
+  <ul class="mobile-nav__list">
+    <li><button class="mobile-nav__link" data-route="home" onclick="Router.navigate('home')" data-i18n="nav_home">
+       Home</button></li>
+    <li><button class="mobile-nav__link" data-route="shop" onclick="Router.navigate('shop')" data-i18n="nav_shop">
+       Shop</button></li>
+    <li><button class="mobile-nav__link" data-route="blog" onclick="Router.navigate('blog')" data-i18n="nav_blog">
+       Blog</button></li>
+    <li><button class="mobile-nav__link" data-route="plant-care" onclick="Router.navigate('plant-care')" data-i18n="nav_plant_care">
+       Plant Care</button></li>
+    <li><button class="mobile-nav__link" data-route="plant-doctor" onclick="Router.navigate('plant-doctor')" data-i18n="nav_plant_doctor">
+       Plant Doctor</button></li>
+    <li><button class="mobile-nav__link" data-route="gift-builder" onclick="Router.navigate('gift-builder')" data-i18n="nav_gift_plants">
+       Gift Plants</button></li>
+    <li><button class="mobile-nav__link" data-route="corporate" onclick="Router.navigate('corporate')" data-i18n="nav_corporate">
+       Corporate</button></li>
+    <li><button class="mobile-nav__link" data-route="about" onclick="Router.navigate('about')" data-i18n="nav_about">
+       About</button></li>
+    <li><button class="mobile-nav__link" data-route="contact" onclick="Router.navigate('contact')" data-i18n="nav_contact">
+       Contact</button></li>
+  </ul>
+  <div class="mobile-nav__divider"></div>
+  <!-- Language switcher inside mobile nav -->
+  <div class="mobile-nav__lang">
+    <button class="header__lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+    <button class="header__lang-btn" data-lang="es" aria-pressed="false">ES</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP — All views rendered here
+     ═══════════════════════════════════════════ -->
+<main id="app" role="main" aria-live="polite" style="padding-top:var(--header-height)">
+  <!-- Skeleton loader shown while JS boots -->
+  <div id="initialSkeleton" style="padding:2rem var(--space-xl)">
+    <!-- Hero skeleton -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;min-height:60vh;max-width:1280px;margin:0 auto">
+      <div>
+        <div class="skeleton skeleton--text" style="width:120px;height:14px;margin-bottom:1.5rem"></div>
+        <div class="skeleton skeleton--text" style="width:90%;height:48px;margin-bottom:.75rem"></div>
+        <div class="skeleton skeleton--text" style="width:70%;height:48px;margin-bottom:1.5rem"></div>
+        <div class="skeleton skeleton--text" style="width:85%;height:18px;margin-bottom:.5rem"></div>
+        <div class="skeleton skeleton--text" style="width:65%;height:18px;margin-bottom:2rem"></div>
+        <div style="display:flex;gap:1rem">
+          <div class="skeleton" style="width:160px;height:52px;border-radius:var(--radius-lg)"></div>
+          <div class="skeleton" style="width:140px;height:52px;border-radius:var(--radius-lg)"></div>
+        </div>
+      </div>
+      <div class="skeleton" style="width:100%;aspect-ratio:3/4;border-radius:var(--radius-3xl)"></div>
+    </div>
+    <!-- Product cards skeleton -->
+    <div style="max-width:1280px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem">
+      <div class="skeleton" style="height:320px;border-radius:var(--radius-xl)"></div>
+      <div class="skeleton" style="height:320px;border-radius:var(--radius-xl)"></div>
+      <div class="skeleton" style="height:320px;border-radius:var(--radius-xl)"></div>
+      <div class="skeleton" style="height:320px;border-radius:var(--radius-xl)"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════════════
+     SITE FOOTER
+     ═══════════════════════════════════════════ -->
+<footer class="site-footer" id="siteFooter">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-logo">
+          <img src="لوغو.png" alt="Growers to go" class="footer__brand-img">
+        </div>
+        <p class="footer__tagline" data-i18n="footer_tagline">Bringing nature into modern living spaces since 2020.</p>
+      </div>
+      <div>
+        <div class="footer__col-title" data-i18n="footer_categories">Categories</div>
+        <button class="footer__link" onclick="Router.navigate('shop',{category:'indoor'})" data-i18n="footer_indoor">Indoor Plants</button>
+        <button class="footer__link" onclick="Router.navigate('shop',{category:'outdoor'})" data-i18n="footer_outdoor">Outdoor Plants</button>
+        <button class="footer__link" onclick="Router.navigate('shop',{category:'succulents'})" data-i18n="footer_succulents">Succulents</button>
+        <button class="footer__link" onclick="Router.navigate('shop',{category:'rare'})" data-i18n="shop_rare">Rare Exotic</button>
+      </div>
+      <div>
+        <div class="footer__col-title" data-i18n="footer_support">Support</div>
+        <button class="footer__link" onclick="Router.navigate('plant-care')" data-i18n="footer_returns">Returns</button>
+        <button class="footer__link" onclick="Router.navigate('contact')" data-i18n="footer_faq">FAQ</button>
+        <button class="footer__link" onclick="Router.navigate('plant-doctor')" data-i18n="nav_plant_doctor">Plant Doctor</button>
+        <button class="footer__link" onclick="Router.navigate('blog')" data-i18n="nav_blog">Blog</button>
+      </div>
+      <div>
+        <div class="footer__col-title" data-i18n="footer_contact">Contact</div>
+        <button class="footer__link" onclick="Router.navigate('contact')">hello@growersto.go</button>
+        <button class="footer__link" onclick="Router.navigate('corporate')" data-i18n="nav_corporate">Corporate</button>
+        <button class="footer__link" onclick="Router.navigate('about')" data-i18n="nav_about">About</button>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p data-i18n="footer_copyright">&copy; 2025 Growers to go. All rights reserved.</p>
+      <div style="display:flex;gap:1.5rem">
+        <button class="footer__link" style="margin:0;font-size:.75rem" data-i18n="footer_terms">Terms</button>
+        <button class="footer__link" style="margin:0;font-size:.75rem" data-i18n="footer_privacy">Privacy</button>
+        <button class="footer__link" style="margin:0;font-size:.75rem" data-i18n="footer_cookie">Cookie Policy</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" aria-label="Back to top" data-i18n-aria="aria_back_top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="m18 15-6-6-6 6"/>
+  </svg>
+</button>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS — Load order matters
+     ═══════════════════════════════════════════ -->
+<script src="js/i18n.js"></script>
+<script src="js/page-translator.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/router.js"></script>
+
+<!-- All Views -->
+<script src="js/views-home-shop.js"></script>
+<script src="js/views-product-blog.js"></script>
+<script src="js/views-doctor-care-cart-checkout.js"></script>
+<script src="js/views-auth-admin-misc.js"></script>
+
+<script>
+// ═══════════════════════════════════════════
+// APP BOOTSTRAP — Initializes SPA
+// ═══════════════════════════════════════════
+
+// ── Cart Store ──
+const Cart = {
+  get() { return JSON.parse(localStorage.getItem('growers-cart') || '[]'); },
+  save(items) { localStorage.setItem('growers-cart', JSON.stringify(items)); App.updateCartCount(); },
+  add(id) {
+    const p = PlantData.PRODUCTS.find(x => x.id === id); if (!p) return;
+    const items = Cart.get();
+    const ex = items.find(i => i.id === id);
+    if (ex) ex.qty = (ex.qty || 1) + 1;
+    else items.push({ id: p.id, name: p.name, price: p.price, image: p.image, qty: 1 });
+    Cart.save(items);
+    App.showToast(I18n.t('toast_cart_added'), p.name, 'success');
+  },
+  remove(id) {
+    Cart.save(Cart.get().filter(i => i.id !== id));
+    if (Router.getHash().path === 'cart') viewCart(document.getElementById('app'));
+  },
+  updateQty(id, delta) {
+    const items = Cart.get();
+    const item = items.find(i => i.id === id);
+    if (item) { item.qty = Math.max(1, (item.qty || 1) + delta); Cart.save(items); }
+    if (Router.getHash().path === 'cart') viewCart(document.getElementById('app'));
+  }
+};
+window.Cart = Cart;
+
+// ── Wishlist ──
+const Wishlist = {
+  get() { return JSON.parse(localStorage.getItem('growers-wishlist') || '[]'); },
+  toggle(id) {
+    const wl = Wishlist.get();
+    const idx = wl.indexOf(id);
+    if (idx > -1) { wl.splice(idx, 1); App.showToast(I18n.t('toast_wish_removed'), '', 'info'); }
+    else { wl.push(id); App.showToast(I18n.t('toast_wish_added'), '', 'success'); }
+    localStorage.setItem('growers-wishlist', JSON.stringify(wl));
+  }
+};
+window.Wishlist = Wishlist;
+
+// ── App Core ──
+const App = {
+  // ── Localized price formatter ──
+  formatPrice(n) {
+    const amount = Number(n || 0);
+    const lang = (typeof I18n !== 'undefined') ? I18n.getLang() : 'en';
+    if (lang === 'es') {
+      // Spanish format: 10,00 €
+      return amount.toFixed(2).replace('.', ',') + ' €';
+    }
+    // English format: €10.00
+    return '€' + amount.toFixed(2);
+  },
+
+  showToast(title, message, type = 'success') {
+    const svgIcons = {
+      success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="m22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+      error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+      warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+      info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+    };
+    const toast = document.createElement('div');
+    toast.className = `toast toast--${type}`;
+    toast.innerHTML = `
+      <div class="toast__icon">${svgIcons[type] || svgIcons.success}</div>
+      <div class="toast__content">
+        <div class="toast__title">${title}</div>
+        ${message ? `<div class="toast__message">${message}</div>` : ''}
+      </div>
+      <button class="toast__close" onclick="this.parentElement.remove()" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>`;
+    document.getElementById('toastContainer').appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('toast--show'));
+    setTimeout(() => { toast.classList.remove('toast--show'); setTimeout(() => toast.remove(), 400); }, 4000);
+  },
+
+  updateCartCount() {
+    const count = Cart.get().reduce((s, i) => s + (i.qty || 1), 0);
+    const el = document.getElementById('cartCount');
+    if (el) { el.textContent = count; el.style.display = count ? 'flex' : 'none'; }
+  },
+
+  updateUserUI() {
+    const user = typeof Auth !== 'undefined' ? Auth.getUser() : null;
+    const indicator = document.getElementById('accountIndicator');
+    if (indicator) indicator.style.display = user ? 'block' : 'none';
+    const adminBtn = document.getElementById('adminNavBtn');
+    if (adminBtn) adminBtn.style.display = user?.role === 'admin' ? '' : 'none';
+  },
+
+  // ── Dynamic SEO meta updater ──
+  updateMeta(title, description) {
+    const lang = (typeof I18n !== 'undefined') ? I18n.getLang() : 'en';
+    const baseTitle = lang === 'es' ? 'Growers to go__cultiva tu vida cada día' : 'Growers to go__cultivate your life every day';
+    const fullTitle = title ? `${title} | Growers to go` : baseTitle;
+    document.title = fullTitle;
+    const desc = description || 'Growers to go — Premium hand-curated plants delivered with a 30-day health guarantee.';
+    const metaDesc = document.getElementById('metaDesc');
+    const ogTitle = document.getElementById('ogTitle');
+    const ogDesc = document.getElementById('ogDesc');
+    if (metaDesc) metaDesc.setAttribute('content', desc);
+    if (ogTitle) ogTitle.setAttribute('content', fullTitle);
+    if (ogDesc) ogDesc.setAttribute('content', desc);
+  }
+};
+window.App = App;
+
+window.handleAccountClick = function() {
+  const user = typeof Auth !== 'undefined' ? Auth.getUser() : null;
+  Router.navigate(user ? 'account' : 'login');
+};
+
+// ── Scroll Animations ──
+window.initScrollAnimations = function() {
+  const lo = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); lo.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.animate-on-scroll, .animate-fade-up, .animate-fade-in').forEach(el => lo.observe(el));
+};
+
+// ── Live Search ──
+window.handleSearch = function(val) {
+  const results = document.getElementById('searchResults');
+  if (!results) return;
+  if (!val.trim()) { results.innerHTML = ''; return; }
+  const l = I18n.getLang();
+  const hits = PlantData.PRODUCTS.filter(p => {
+    const name = l === 'es' && p.nameEs ? p.nameEs : p.name;
+    return name.toLowerCase().includes(val.toLowerCase());
+  }).slice(0, 6);
+  results.innerHTML = hits.map(p => `
+    <button onclick="Router.navigate('product',{id:${p.id}});document.getElementById('searchBar').classList.remove('header-search-bar--open')"
+      style="display:flex;align-items:center;gap:.75rem;padding:.5rem .75rem;background:var(--color-bg-card);border-radius:var(--radius-md);border:1px solid var(--color-border);cursor:pointer;font-size:.875rem">
+      <img src="${p.image}" style="width:32px;height:32px;border-radius:var(--radius-sm);object-fit:cover">
+      ${l === 'es' && p.nameEs ? p.nameEs : p.name} — ${App.formatPrice(p.price)}
+    </button>`).join('') || `<span style="font-size:.875rem;color:var(--color-text-muted)">${I18n.t('search_no_results')}</span>`;
+};
+
+// ── Header scroll effect ──
+window.addEventListener('scroll', () => {
+  document.getElementById('siteHeader')?.classList.toggle('site-header--scrolled', window.scrollY > 40);
+  const btn = document.getElementById('backToTop');
+  if (btn) btn.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+
+document.getElementById('backToTop')?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── Dark mode (default: ON) ──
+const _savedDark = localStorage.getItem('growers-dark');
+const _isDarkDefault = _savedDark === null ? true : _savedDark === 'true';
+if (_isDarkDefault) { document.body.classList.add('dark-mode'); toggleDarkIcons(true); }
+document.getElementById('darkModeToggle')?.setAttribute('aria-pressed', String(_isDarkDefault));
+document.getElementById('darkModeToggle')?.addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem('growers-dark', isDark);
+  toggleDarkIcons(isDark);
+  document.getElementById('darkModeToggle').setAttribute('aria-pressed', isDark);
+});
+function toggleDarkIcons(isDark) {
+  const moon = document.getElementById('iconMoon'), sun = document.getElementById('iconSun');
+  if (moon) moon.style.display = isDark ? 'none' : '';
+  if (sun) sun.style.display = isDark ? '' : 'none';
+}
+
+// ── Search toggle (CSS class-based — no CLS) ──
+document.getElementById('searchBtn')?.addEventListener('click', () => {
+  const bar = document.getElementById('searchBar');
+  if (bar) {
+    bar.classList.toggle('header-search-bar--open');
+    if (bar.classList.contains('header-search-bar--open')) {
+      document.getElementById('searchInput')?.focus();
+    }
+  }
+});
+
+// ── Mobile menu ──
+(function initMobileMenu() {
+  const toggle = document.getElementById('mobileMenuToggle');
+  const nav = document.getElementById('mobileNav');
+  const overlay = document.getElementById('mobileNavOverlay');
+  if (!toggle || !nav) return;
+
+  function openMenu() {
+    toggle.classList.add('active');
+    toggle.setAttribute('aria-expanded', 'true');
+    nav.classList.add('active');
+    nav.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    toggle.classList.remove('active');
+    toggle.setAttribute('aria-expanded', 'false');
+    nav.classList.remove('active');
+    nav.setAttribute('aria-hidden', 'true');
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  toggle.addEventListener('click', () => toggle.classList.contains('active') ? closeMenu() : openMenu());
+  overlay.addEventListener('click', closeMenu);
+  nav.querySelectorAll('.mobile-nav__link').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('active')) closeMenu(); });
+})();
+
+// ── Language switcher (all [data-lang] buttons, including mobile) ──
+I18n.init();
+
+// ── Cart sync across tabs ──
+window.addEventListener('storage', (e) => {
+  if (e.key === 'growers-cart') {
+    App.updateCartCount();
+    // Re-render cart view if it's currently open
+    if (Router.getHash().path === 'cart') {
+      viewCart(document.getElementById('app'));
+    }
+  }
+});
+
+// ── Page-specific SEO meta (route title/desc map) ──
+const PAGE_META = {
+  home:         { en: ['Growers to go__cultivate your life every day', 'Premium hand-curated plants with a 30-day health guarantee.'],
+                  es: ['Growers to go__cultiva tu vida cada día',       'Plantas premium cuidadas a mano con garantía de salud de 30 días.'] },
+  shop:         { en: ['Shop Plants | Growers to go',                   'Browse our full collection of indoor, outdoor, succulents and rare plants.'],
+                  es: ['Tienda | Growers to go',                         'Explora nuestra colección de plantas de interior, exterior y suculentas.'] },
+  product:      { en: ['Plant Details | Growers to go',                 'View full details, care guide and reviews for this plant.'],
+                  es: ['Detalles de Planta | Growers to go',             'Ver detalles completos, guía de cuidado y reseñas de esta planta.'] },
+  blog:         { en: ['Plant Wiki & Guides | Growers to go',           'Expert plant care guides, species profiles, and seasonal tips.'],
+                  es: ['Wiki Vegetal & Guías | Growers to go',           'Guías de cuidado, perfiles de especies y consejos de temporada.'] },
+  'plant-care': { en: ['Plant Care Guide | Growers to go',              'Everything you need to keep your plants thriving.'],
+                  es: ['Guía de Cuidado | Growers to go',                'Todo lo que necesitas para que tus plantas prosperen.'] },
+  'plant-doctor':{ en: ['AI Plant Doctor | Growers to go',              'Upload a photo and get instant AI-powered plant diagnosis.'],
+                   es: ['Doctor Vegetal IA | Growers to go',             'Sube una foto y obtén diagnóstico instantáneo con IA.'] },
+  'gift-builder':{ en: ['Build a Plant Gift | Growers to go',           'Create the perfect personalized plant gift set.'],
+                   es: ['Crea Tu Regalo | Growers to go',                'Crea el set de regalo personalizado perfecto.'] },
+  cart:         { en: ['Shopping Cart | Growers to go',                 'Review your cart and proceed to checkout.'],
+                  es: ['Carrito | Growers to go',                        'Revisa tu carrito y procede al pago.'] },
+  checkout:     { en: ['Checkout | Growers to go',                      'Complete your purchase securely.'],
+                  es: ['Pago | Growers to go',                           'Completa tu compra de forma segura.'] },
+  about:        { en: ['About Growers to go',                           'Discover our story, mission and team behind Growers to go.'],
+                  es: ['Sobre Growers to go',                            'Descubre nuestra historia, misión y el equipo detrás de Growers to go.'] },
+  contact:      { en: ['Contact Us | Growers to go',                    'Get in touch with the Growers to go team.'],
+                  es: ['Contáctanos | Growers to go',                    'Ponte en contacto con el equipo de Growers to go.'] },
+  corporate:    { en: ['Corporate Plants | Growers to go',              'Professional greenery solutions for offices and businesses.'],
+                  es: ['Plantas Corporativas | Growers to go',           'Soluciones verdes profesionales para oficinas y empresas.'] },
+  account:      { en: ['My Account | Growers to go',                    'Manage your orders, wishlist and settings.'],
+                  es: ['Mi Cuenta | Growers to go',                      'Gestiona tus pedidos, favoritos y ajustes.'] },
+  login:        { en: ['Sign In | Growers to go',                       'Sign in to your Growers to go account.'],
+                  es: ['Iniciar Sesión | Growers to go',                 'Inicia sesión en tu cuenta de Growers to go.'] },
+  register:     { en: ['Create Account | Growers to go',                'Join the Growers to go plant lovers community.'],
+                  es: ['Crear Cuenta | Growers to go',                   'Únete a la comunidad de amantes de plantas de Growers to go.'] },
+  admin:        { en: ['Admin Dashboard | Growers to go',               'Growers to go administration panel.'],
+                  es: ['Panel Admin | Growers to go',                    'Panel de administración de Growers to go.'] },
+};
+
+// ── Register all routes ──
+Router.register('home', viewHome);
+Router.register('shop', viewShop);
+Router.register('product', viewProduct);
+Router.register('blog', viewBlog);
+Router.register('plant-doctor', viewPlantDoctor);
+Router.register('plant-care', viewPlantCare);
+Router.register('gift-builder', viewGiftBuilder);
+Router.register('cart', viewCart);
+Router.register('checkout', viewCheckout);
+Router.register('account', viewAccount);
+Router.register('admin', viewAdmin);
+Router.register('login', viewLogin);
+Router.register('register', viewRegister);
+Router.register('about', viewAbout);
+Router.register('contact', viewContact);
+Router.register('corporate', viewCorporate);
+Router.setNotFound((app) => { app.innerHTML = `<div style="text-align:center;padding:8rem"><h2>404 — Page not found</h2><button class="btn btn--primary" onclick="Router.navigate('home')">Go Home</button></div>`; });
+
+// Show/hide footer on admin & auth pages; update meta before each route
+Router.before((path) => {
+  const noFooter = ['admin','login','register','checkout'];
+  const footer = document.getElementById('siteFooter');
+  if (footer) footer.style.display = noFooter.includes(path) ? 'none' : '';
+  App.updateCartCount();
+  App.updateUserUI();
+  // Dynamic SEO meta
+  const l = (typeof I18n !== 'undefined') ? I18n.getLang() : 'en';
+  const meta = PAGE_META[path]?.[l] || PAGE_META[path]?.['en'];
+  if (meta) { App.updateMeta(null, meta[1]); document.title = meta[0]; }
+  // Re-apply translations after route change
+  if (typeof PageTranslator !== 'undefined') setTimeout(() => PageTranslator.translate(), 80);
+  // Update active nav state
+  document.querySelectorAll('[data-route]').forEach(el =>
+    el.classList.toggle('active', el.dataset.route === path)
+  );
+  return true;
+});
+
+// ── Initialize router (removes skeleton on first render) ──
+const appEl = document.getElementById('app');
+Router.init(appEl);
+
+// Remove skeleton once first route renders
+const skeletonEl = document.getElementById('initialSkeleton');
+if (skeletonEl) {
+  const observer = new MutationObserver(() => {
+    if (appEl.children.length > 1 || (appEl.children[0] && appEl.children[0].id !== 'initialSkeleton')) {
+      skeletonEl.remove();
+      observer.disconnect();
+    }
+  });
+  observer.observe(appEl, { childList: true });
+  // Fallback: remove after 2 seconds even if something goes wrong
+  setTimeout(() => skeletonEl?.remove(), 2000);
+}
+</script>
+<script>
+  // وظيفة مخصصة لتغيير الاسم فقط دون التأثير على الموقع
+  function updateFounderName() {
+    const elements = document.querySelectorAll('h1, h2, h3, h4, p, span, li, div');
+    elements.forEach(el => {
+      if (el.children.length === 0 && el.textContent.includes('Ahmed Al-Rashid')) {
+        el.textContent = el.textContent.replace('Ahmed Al-Rashid', 'Ismail Mharech');
+      }
+    });
+  }
+
+  // تنفيذ التغيير عند تحميل الصفحة وعند الانتقال بين الأقسام
+  const nameObserver = new MutationObserver(() => updateFounderName());
+  nameObserver.observe(document.body, { childList: true, subtree: true });
+  
+  // تشغيل أول مرة للتأكد
+  window.addEventListener('load', updateFounderName);
+</script>
+
+<!-- ═══ AUTO-HIDE HEADER ON MOBILE SCROLL ═══ -->
+<script>
+(function() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  let lastY = 0;
+  let ticking = false;
+  let hideTimer = null;
+
+  function handleScroll() {
+    const currentY = window.scrollY;
+    const isMobile = window.innerWidth <= 1023;
+
+    if (!isMobile) {
+      // Always show on desktop
+      header.classList.remove('site-header--hidden');
+      lastY = currentY;
+      return;
+    }
+
+    // Near top — always show
+    if (currentY <= 60) {
+      header.classList.remove('site-header--hidden');
+      lastY = currentY;
+      return;
+    }
+
+    const delta = currentY - lastY;
+
+    if (delta > 8) {
+      // Scrolling DOWN → hide header
+      header.classList.add('site-header--hidden');
+    } else if (delta < -5) {
+      // Scrolling UP → show header
+      header.classList.remove('site-header--hidden');
+    }
+
+    // Show header again after user stops scrolling for 1.5s
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      header.classList.remove('site-header--hidden');
+    }, 1500);
+
+    lastY = currentY;
+  }
+
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        handleScroll();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
