@@ -59,7 +59,7 @@
       <button class="header__lang-btn" data-lang="es" id="langES" aria-pressed="false">ES</button>
 
       <!-- Dark mode -->
-      <button class="header__action-btn" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+      <button class="header__action-btn header__action-btn--dark" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="false">
         <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>
@@ -69,7 +69,7 @@
       </button>
 
       <!-- Search -->
-      <button class="header__action-btn" id="searchBtn" aria-label="Search" data-i18n-aria="aria_search">
+      <button class="header__action-btn header__action-btn--search" id="searchBtn" aria-label="Search" data-i18n-aria="aria_search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
         </svg>
@@ -132,10 +132,28 @@
        Contact</button></li>
   </ul>
   <div class="mobile-nav__divider"></div>
-  <!-- Language switcher inside mobile nav -->
-  <div class="mobile-nav__lang">
-    <button class="header__lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-    <button class="header__lang-btn" data-lang="es" aria-pressed="false">ES</button>
+  <!-- Language + Dark Mode inside mobile nav -->
+  <div class="mobile-nav__tools">
+    <!-- Language -->
+    <div class="mobile-nav__lang">
+      <button class="header__lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+      <button class="header__lang-btn" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <!-- Dark mode toggle -->
+    <button class="mobile-nav__dark-toggle" id="darkModeToggleMobile" aria-label="Toggle dark mode">
+      <span class="mobile-nav__dark-icon">
+        <svg id="mobileIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="mobileIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </span>
+      <span data-i18n="nav_dark_mode">Dark Mode</span>
+    </button>
+    <!-- Search inside menu -->
+    <button class="mobile-nav__link" onclick="document.getElementById('mobileNav').classList.remove('active');document.getElementById('mobileNavOverlay').classList.remove('active');document.body.style.overflow='';var b=document.getElementById('searchBar');b.classList.toggle('header-search-bar--open');if(b.classList.contains('header-search-bar--open'))document.getElementById('searchInput').focus();" data-i18n="nav_search">
+      <span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </span>
+      Search
+    </button>
   </div>
 </nav>
 
@@ -402,10 +420,19 @@ document.getElementById('darkModeToggle')?.addEventListener('click', () => {
   toggleDarkIcons(isDark);
   document.getElementById('darkModeToggle').setAttribute('aria-pressed', isDark);
 });
+document.getElementById('darkModeToggleMobile')?.addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem('growers-dark', isDark);
+  toggleDarkIcons(isDark);
+  document.getElementById('darkModeToggle')?.setAttribute('aria-pressed', isDark);
+});
 function toggleDarkIcons(isDark) {
   const moon = document.getElementById('iconMoon'), sun = document.getElementById('iconSun');
   if (moon) moon.style.display = isDark ? 'none' : '';
   if (sun) sun.style.display = isDark ? '' : 'none';
+  const mMoon = document.getElementById('mobileIconMoon'), mSun = document.getElementById('mobileIconSun');
+  if (mMoon) mMoon.style.display = isDark ? 'none' : '';
+  if (mSun) mSun.style.display = isDark ? '' : 'none';
 }
 
 // ── Search toggle (CSS class-based — no CLS) ──
